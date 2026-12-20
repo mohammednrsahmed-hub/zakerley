@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ZAKERLEY - منصتك الذكية لتنظيم المذاكرة والاستعداد للامتحانات">
+<title>ZAKERLEY | ذاكر بذكاء</title>
+<style>
+:root{--ink:#18213b;--muted:#6e7891;--purple:#5948dc;--purple2:#7567ed;--bg:#f7f8fc;--line:#e8eaf2;--white:#fff;--green:#12835c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+button,input{font:inherit}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:.4px}.logo{width:44px;height:44px;border-radius:14px;background:var(--purple);color:white;display:grid;place-items:center;font-size:22px}
+nav{display:flex;gap:27px;color:#626d85;font-size:14px;font-weight:700}
+.btn{border:0;border-radius:13px;background:var(--purple);color:#fff;padding:12px 19px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn:hover{background:#4535c5;transform:translateY(-1px)}.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center;padding:65px 0 82px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#efedff;color:var(--purple);padding:8px 14px;border-radius:30px;font-size:13px;font-weight:800}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.45;margin:20px 0 15px;font-weight:900;letter-spacing:-1.5px}h1 span{color:var(--purple)}
+.lead{font-size:17px;color:var(--muted);line-height:2;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;color:#778097;font-size:13px;margin-top:25px}
+.preview{background:white;border:1px solid var(--line);border-radius:26px;padding:23px;box-shadow:0 22px 70px #4635b51a;position:relative}
+.preview-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px}.preview-title{font-weight:900}.pill{font-size:11px;color:var(--green);background:#e9f8f1;padding:6px 10px;border-radius:30px}
+.preview-upload{margin-top:19px;background:#f7f6ff;border:1px dashed #c9c3ff;border-radius:18px;padding:25px;text-align:center}.upload-icon{font-size:30px;color:var(--purple)}.preview-upload b{display:block;margin-top:7px}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.mini{border:1px solid var(--line);border-radius:15px;padding:15px}.mini strong{display:block;font-size:14px}.mini small{color:var(--muted)}
+section{padding:68px 0}.white{background:white}.section-title{text-align:center;max-width:650px;margin:0 auto 38px}.section-title h2{font-size:clamp(27px,4vw,38px);margin:10px 0}.section-title p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:25px}.icon{width:52px;height:52px;background:#f0eeff;color:var(--purple);border-radius:15px;display:grid;place-items:center;font-size:24px}.card h3{margin:16px 0 7px}.card p{color:var(--muted);font-size:14px;line-height:2;margin:0}
+.study{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.steps{display:grid;gap:17px}.step{display:flex;gap:14px;align-items:flex-start}.num{flex:0 0 36px;height:36px;border-radius:12px;background:#efedff;color:var(--purple);font-weight:900;display:grid;place-items:center}.step p{margin:4px 0;color:var(--muted);font-size:14px}
+.cta{border-radius:24px;padding:35px;background:linear-gradient(130deg,#5140d0,#887af5);color:white}.cta p{color:#e9e6ff}.cta .btn{background:white;color:#4938c5;margin-top:12px}
+#workspace{scroll-margin-top:20px}.workspace{background:white;border:1px solid var(--line);border-radius:22px;padding:25px;max-width:760px;margin:auto}
+.workspace-top{display:flex;align-items:center;gap:13px;margin-bottom:20px}.workspace-top .icon{flex-shrink:0}.workspace-top h3{margin:0}.workspace-top p{margin:2px 0;color:var(--muted);font-size:13px}
+.drop{border:2px dashed #c9c3ff;background:#faf9ff;border-radius:18px;padding:35px 18px;text-align:center;cursor:pointer;transition:.2s}.drop.drag{background:#f0edff;border-color:var(--purple)}.drop .upload-icon{font-size:38px}.drop strong{display:block;margin:8px 0}.drop small{color:var(--muted)}
+.file-info{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#effaf5;color:#126b4d;font-size:13px;word-break:break-word}
+.notice{background:#fff8e9;color:#8a5a0b;border:1px solid #f4e2b7;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.9;margin-top:15px}
+.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:23px}
+footer{background:#fff;border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;gap:30px;padding:40px 0 60px}.hero-copy{text-align:center}.lead{margin:auto}.actions,.trust{justify-content:center}.cards{grid-template-columns:1fr}.study{grid-template-columns:1fr}.preview{max-width:540px;margin:auto;width:100%}}
+@media(max-width:480px){.wrap{width:min(100% - 26px,1120px)}header{height:70px}.brand{font-size:18px}.hero{padding-top:28px}.preview{padding:16px}.workspace{padding:17px}.cta{padding:25px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#"><span class="logo">ز</span><span>ZAKERLEY<small style="display:block;font-size:10px;color:#7b8499;font-weight:600;letter-spacing:0">ذاكر بذكاء</small></span></a>
+  <nav><a href="#features">المميزات</a><a href="#how">كيف يعمل؟</a><a href="#workspace">مساحة المذاكرة</a></nav>
+  <a class="btn" href="#workspace">ابدأ الآن ←</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="hero-copy">
+    <span class="eyebrow">✦ مساعدك في رحلة المذاكرة</span>
+    <h1>افهم محاضراتك،<br><span>واستعد لامتحانك</span><br>بذكاء.</h1>
+    <p class="lead">منصة تساعدك ترتب مذاكرتك، وتحوّل ملفاتك التعليمية إلى ملخصات وأسئلة تدريبية تساعدك تركز على المهم.</p>
+    <div class="actions"><a class="btn" href="#workspace">جرّب مساحة المذاكرة ←</a><a class="btn light" href="#features">اكتشف المميزات</a></div>
+    <div class="trust"><span>✓ واجهة عربية سهلة</span><span>✓ مناسبة للموبايل والكمبيوتر</span><span>✓ أدوات مذاكرة في مكان واحد</span></div>
+  </div>
+  <div class="preview">
+    <div class="preview-head"><div><div class="preview-title">مساحة المذاكرة</div><small style="color:#788198">خطتك تبدأ من هنا</small></div><span class="pill">● جاهز للبدء</span></div>
+    <div class="preview-upload"><div class="upload-icon">⇧</div><b>محاضرتك في مكان واحد</b><small style="color:#788198">ارفع ملف PDF وابدأ تنظيم مذاكرتك</small></div>
+    <div class="mini-grid"><div class="mini"><div class="icon">✦</div><strong>ملخص مركز</strong><small>أهم الأفكار والنقاط</small></div><div class="mini"><div class="icon">✓</div><strong>اختبر نفسك</strong><small>أسئلة تدريبية</small></div></div>
+  </div>
+</section>
+
+<section id="features" class="white">
+  <div class="wrap"><div class="section-title"><span class="eyebrow">مميزات المنصة</span><h2>كل أدوات مذاكرتك في مكان واحد</h2><p>خطوات تساعدك تنتقل من قراءة المحاضرة إلى الفهم والمراجعة والتدريب.</p></div>
+  <div class="cards">
+    <article class="card"><div class="icon">▤</div><h3>رفع ملفات PDF</h3><p>جهّز ملفات المحاضرات والمذكرات في مساحة واحدة للوصول إليها وتنظيمها.</p></article>
+    <article class="card"><div class="icon">✦</div><h3>ملخصات ذكية</h3><p>الهدف هو استخراج التعريفات والمفاهيم والقوانين وأهم النقاط من محتوى المحاضرة.</p></article>
+    <article class="card"><div class="icon">◎</div><h3>تدريب على الامتحان</h3><p>أسئلة اختيار من متعدد وصح أو خطأ وأسئلة مقالية لمراجعة فهمك.</p></article>
+  </div></div>
+</section>
+
+<section id="how" class="wrap">
+  <div class="study">
+    <div><span class="eyebrow">ابدأ في 3 خطوات</span><h2 style="font-size:34px;line-height:1.5">من ملف المحاضرة إلى خطة مذاكرة</h2>
+      <div class="steps">
+        <div class="step"><span class="num">١</span><div><b>ارفع الملف</b><p>اختر ملف PDF من جهازك.</p></div></div>
+        <div class="step"><span class="num">٢</span><div><b>حلّل المحتوى</b><p>استخرج الملخصات والأسئلة بعد تفعيل خدمة التحليل الذكي.</p></div></div>
+        <div class="step"><span class="num">٣</span><div><b>راجع واختبر نفسك</b><p>ذاكر النقاط الأساسية وتدرّب على أسئلة مبنية على الملف.</p></div></div>
+      </div>
+    </div>
+    <div class="cta"><div style="font-size:30px">✦</div><h2 style="font-size:27px;margin:8px 0">مذاكرة أذكى تبدأ بخطوة</h2><p>جهّز ملفاتك الدراسية وابدأ في تنظيم مذاكرتك مع ZAKERLEY.</p><a class="btn" href="#workspace">افتح مساحة المذاكرة ←</a></div>
+  </div>
+</section>
+
+<section id="workspace" class="white">
+  <div class="wrap"><div class="section-title"><span class="eyebrow">مساحة الطالب</span><h2>ارفع ملف المحاضرة</h2><p>اختر ملف PDF من جهازك. هذه النسخة تعرض الملف المختار محلياً فقط.</p></div>
+    <div class="workspace">
+      <div class="workspace-top"><div class="icon">⇧</div><div><h3>ملف المحاضرة</h3><p>PDF فقط · الحد الأقصى 20 ميجابايت</p></div></div>
+      <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
+      <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="اختيار ملف PDF"><div class="upload-icon">⇧</div><strong>اضغط هنا لاختيار ملف PDF</strong><small>أو اسحب الملف وأفلته في هذه المنطقة</small></div>
+      <div class="file-info" id="fileInfo"></div>
+      <button class="btn" id="analyzeBtn" disabled style="width:100%;margin-top:15px;opacity:.55">✦ ابدأ تحليل الملف</button>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="notice">تنبيه: هذه نسخة HTML أولية. اختيار الملف يعمل، لكن رفعه إلى خادم وتحليل محتواه بالذكاء الاصطناعي وتوليد الملخصات والامتحانات يحتاجان إلى ربط خلفية وقاعدة بيانات وخدمة AI. لا يتم إرسال ملفك أو حفظه في هذه النسخة.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><b style="color:#29334d">ZAKERLEY — ذاكر بذكاء</b><span>© <span id="year"></span> جميع الحقوق محفوظة</span><a id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">تواصل عبر واتساب</a></div></footer>
+<script>
+const input=document.getElementById('pdfInput'),zone=document.getElementById('dropZone'),info=document.getElementById('fileInfo'),btn=document.getElementById('analyzeBtn'),status=document.getElementById('status');
+document.getElementById('year').textContent=new Date().getFullYear();
+function choose(file){
+  if(!file)return;
+  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){status.textContent='من فضلك اختر ملف PDF فقط.';info.style.display='none';btn.disabled=true;return;}
+  if(file.size>20*1024*1024){status.textContent='حجم الملف أكبر من 20 ميجابايت.';info.style.display='none';btn.disabled=true;return;}
+  info.style.display='block';info.textContent='✓ تم اختيار: '+file.name+' — '+(file.size/1024/1024).toFixed(2)+' MB';
+  btn.disabled=false;btn.style.opacity='1';status.textContent='الملف جاهز. التحليل غير مفعّل في النسخة الحالية.';
+}
+zone.addEventListener('click',()=>input.click());
+zone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+input.addEventListener('change',()=>choose(input.files[0]));
+['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove('drag');}));
+zone.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
+btn.addEventListener('click',()=>{status.textContent='اختيار الملف يعمل بنجاح، لكن تحليل PDF يحتاج ربط خادم وخدمة ذكاء اصطناعي. لم يتم رفع الملف.';});
+</script>
+</body>
+</html>
